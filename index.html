@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Data Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Employee Data Manager</h1>
+
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <section class="card">
+      <h2 id="form-title">Add employee</h2>
+      <form id="employee-form" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="off">
+          <small id="name-error" class="error"></small>
+        </div>
+        <div class="field">
+          <label for="id">Employee ID</label>
+          <input id="id" name="id" type="text" autocomplete="off" placeholder="EMP001">
+          <small id="id-error" class="error"></small>
+        </div>
+        <div class="field">
+          <label for="role">Role</label>
+          <input id="role" name="role" type="text" autocomplete="off">
+          <small id="role-error" class="error"></small>
+        </div>
+        <div class="field">
+          <label for="department">Department</label>
+          <select id="department" name="department">
+            <option value="">Select a department</option>
+            <option>Engineering</option>
+            <option>Human Resources</option>
+            <option>Finance</option>
+            <option>Marketing</option>
+            <option>Sales</option>
+            <option>Operations</option>
+          </select>
+          <small id="department-error" class="error"></small>
+        </div>
+        <div class="actions">
+          <button type="submit" id="submit-button">Add employee</button>
+          <button type="button" id="cancel-button" class="secondary" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Employees (<span id="count">0</span>)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Employee ID</th>
+              <th>Role</th>
+              <th>Department</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="employee-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
